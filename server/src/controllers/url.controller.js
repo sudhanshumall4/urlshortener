@@ -1,5 +1,6 @@
 import urlModel from '../models/url.models.js'
 import generateShortCode from '../utils/generateShortCode.js';
+import config from '../config/config.js'
 export const shortenUrlController =async(req,res)=>
 {
     try{
@@ -19,7 +20,7 @@ export const shortenUrlController =async(req,res)=>
         shortCode
     });
     //shorturl is created
-    const shortUrl = `http://localhost:3000/${shortCode}`;
+    const shortUrl = `${config.BASE_URL}/${shortCode}`;
   //sending response
     return res.status(201).json({
         success:true,
@@ -81,7 +82,7 @@ export const urlanalytics=async(req,res)=>
                 message: "Document does not exist"
             });
         }
-const shortUrl = `http://localhost:3000/${checks.shortCode}`;
+const shortUrl = `${config.BASE_URL}/${checks.shortCode}`;
 return res.status(200).json({
             success: true,
             message: "Analytics fetched successfully",
